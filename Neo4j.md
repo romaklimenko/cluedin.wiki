@@ -1,6 +1,6 @@
 ## Connect to Neo4j
 
-### Local instance running in Docker Compose (Home repo)
+### Docker Compose (a.k.a. Home repo)
 
 Open http://localhost:7474/browser/ assuming that you didn't change the `CLUEDIN_NEO4J_HTTP_LOCALPORT` environment variable in the `.env` file.
 
