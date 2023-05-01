@@ -1,8 +1,8 @@
 ## Connect to Neo4j
 
-### Docker Compose (Home repo)
+### Docker Compose
 
-Open http://localhost:7474/browser/ assuming that you didn't change the `CLUEDIN_NEO4J_HTTP_LOCALPORT` environment variable in the `.env` file.
+If you are running CluedIn from the [Home](https://cluedin-io.github.io/Home/) repo, open http://localhost:7474/browser/ assuming that you didn't change the `CLUEDIN_NEO4J_HTTP_LOCALPORT` environment variable in the `.env` file.
 
 Connect to bolt://localhost:7687 (or `bolt://localhost:` + `CLUEDIN_NEO4J_BOLT_LOCALPORT` from `.env`) with "No authentication". 
 
