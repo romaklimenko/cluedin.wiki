@@ -29,12 +29,14 @@ Connect to bolt://localhost:7687 as `neo4j` with the password that you have got 
 
 ## Queries
 
-Find, how many nodes are without any edges:
+### Nodes without edges
+
+Count:
 ```cypher
 MATCH (n) WHERE NOT (n)--() RETURN COUNT(n)
 ```
 
-Or get all nodes without edges:
+Or get all nodes that are without edges:
 ```cypher
 MATCH (n) WHERE NOT (n)--() RETURN n
 ```
