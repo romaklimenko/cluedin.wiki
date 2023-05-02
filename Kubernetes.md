@@ -14,8 +14,26 @@ The second command [gets access credentials for a managed Kubernetes cluster](ht
 az aks get-credentials --resource-group $RESOURCE_GROUP_NAME --name $AKS_NAME
 ```
 
+## Alias `k`
+
+To not type `kubectl` every time, you can add an alias in your shell:
+
+```shell
+alias k=kubectl
+```
+
+Or in PowerShell:
+
+```powershell
+Set-Alias -Name k -Value kubectl
+```
+
 By default, `az aks get-credentials` merges new credentials into your `$HOME/.kube/config` file. However, you can store the credentials in a separate file if you specify a `--file` or `-f` paremeter:
 
 ```shell
 az aks get-credentials --resource-group $RESOURCE_GROUP_NAME --name $AKS_NAME --file $HOME/.kube/prod.kubeconfig
 ```
+
+See also:
+* https://github.com/ahmetb/kubectl-aliases
+* https://github.com/shanoor/kubectl-aliases-powershell
