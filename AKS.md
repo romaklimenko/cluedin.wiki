@@ -4,29 +4,113 @@ When you install CluedIn from Azure Marketplace, the AKS cluster is properly con
 
 > In Azure Kubernetes Service (AKS), nodes of the same configuration are grouped together into node pools. These node pools contain the underlying VMs that run your applications. https://learn.microsoft.com/en-us/azure/aks/use-multiple-node-pools
 
-The default CluedIn configuration includes the following node pools:
+The CluedIn configuration comes with a set of node pools, which are listed below. The YAML snippets for each node type include only their unique features to make them more brief.
 
-### system
+### `system`
 
-- Node count: 1
-- Node size: Standard_DS2_v2
+- Node count: `1`
+- Node size: `Standard_DS2_v2`
 
-### general
+Labels and taints (standard and personal properties are redacted):
 
-- Node count: 1
-- Node size: Standard_D8s_v4
+```yaml
+apiVersion: v1
+kind: Node
+metadata:
+  labels:
+    agentpool: system
+    kubernetes.azure.com/mode: system
+    kubernetes.cluedin.com/pooltype: system
+    node.kubernetes.io/instance-type: Standard_DS2_v2
+spec:
+  taints:
+    - key: CriticalAddonsOnly
+      value: 'true'
+      effect: NoSchedule
+```
 
-### data
+The node pool runs [critical add-on pods](https://kubernetes.io/docs/tasks/administer-cluster/guaranteed-scheduling-critical-addon-pods/) only.
 
-- Node count: 2
-- Node size: Standard_D8s_v4
 
-### dataneo
+### `general`
 
-- Node count: 1
-- Node size: Standard_D8s_v4
+- Node count: `1`
+- Node size: `Standard_D8s_v4`
 
-### processing
+```yaml
+apiVersion: v1
+kind: Node
+metadata:
+  labels:
+    agentpool: general
+    kubernetes.azure.com/agentpool: general
+    kubernetes.azure.com/mode: user
+    kubernetes.cluedin.com/pooltype: general
+    node.kubernetes.io/instance-type: Standard_D8s_v4
+```
 
-- Node count: 1
-- Node size: Standard_F8s_v2
+### `data`
+
+- Node count: `2`
+- Node size: `Standard_D8s_v4`
+
+```yaml
+apiVersion: v1
+kind: Node
+metadata:
+  labels:
+    agentpool: data
+    kubernetes.azure.com/agentpool: data
+    kubernetes.azure.com/mode: user
+    kubernetes.cluedin.com/pooltype: data
+    node.kubernetes.io/instance-type: Standard_D8s_v4
+spec:
+  taints:
+    - key: kubernetes.cluedin.com/pool
+      value: data
+      effect: NoSchedule
+```
+
+### `dataneo`
+
+- Node count: `1`
+- Node size: `Standard_D8s_v4`
+
+```yaml
+apiVersion: v1
+kind: Node
+metadata:
+  labels:
+    agentpool: dataneo
+    kubernetes.azure.com/agentpool: dataneo
+    kubernetes.azure.com/mode: user
+    kubernetes.cluedin.com/pooltype: data-neo
+    node.kubernetes.io/instance-type: Standard_D8s_v4
+spec:
+  taints:
+    - key: kubernetes.cluedin.com/pool
+      value: data-neo
+      effect: NoSchedule
+```
+
+### `processing`
+
+- Node count: `1`
+- Node size: `Standard_F8s_v2`
+
+```yaml
+apiVersion: v1
+kind: Node
+metadata:
+  labels:
+    agentpool: processing
+    kubernetes.azure.com/agentpool: processing
+    kubernetes.azure.com/mode: user
+    kubernetes.cluedin.com/pooltype: processing
+    node.kubernetes.io/instance-type: Standard_F8s_v2
+spec:
+  taints:
+    - key: kubernetes.cluedin.com/pool
+      value: processing
+      effect: NoSchedule
+```
