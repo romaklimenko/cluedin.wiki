@@ -4,6 +4,8 @@ When you install CluedIn from Azure Marketplace, the AKS cluster is properly con
 
 > In Azure Kubernetes Service (AKS), nodes of the same configuration are grouped together into node pools. These node pools contain the underlying VMs that run your applications. https://learn.microsoft.com/en-us/azure/aks/use-multiple-node-pools
 
+See also: https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/
+
 The CluedIn configuration comes with a set of node pools, which are listed below. The YAML snippets for each node type include only their unique features to make them more brief.
 
 ### `system`
@@ -34,7 +36,7 @@ The node pool runs [critical add-on pods](https://kubernetes.io/docs/tasks/admin
 
 ### `general`
 
-- Node count: `1`
+- Node count: `2`
 - Node size: `Standard_D8s_v4`
 
 ```yaml
@@ -48,6 +50,8 @@ metadata:
     kubernetes.cluedin.com/pooltype: general
     node.kubernetes.io/instance-type: Standard_D8s_v4
 ```
+
+The node pool runs more or less lightweight microservices but not databases or processing pods.
 
 ### `data`
 
@@ -71,6 +75,8 @@ spec:
       effect: NoSchedule
 ```
 
+The node pool runs databases and the message broker: SQL Server, Elasticsearch, RabbitMQ, Redis, but not Neo4j.
+
 ### `dataneo`
 
 - Node count: `1`
@@ -93,6 +99,8 @@ spec:
       effect: NoSchedule
 ```
 
+The node pool is dedicated to running Neo4j.
+
 ### `processing`
 
 - Node count: `1`
@@ -114,3 +122,5 @@ spec:
       value: processing
       effect: NoSchedule
 ```
+
+The node pool runs processing pods.
