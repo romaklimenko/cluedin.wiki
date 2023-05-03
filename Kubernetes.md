@@ -1,3 +1,5 @@
+See also: https://kubernetes.io/docs/reference/kubectl/cheatsheet/
+
 ## Get credentials
 
 When you click the Connect button in the Overview tab of an Azure Kubernetes Service (AKS), it gives you two commands to run to connect to the  Kubernetes cluster.
@@ -37,3 +39,23 @@ az aks get-credentials --resource-group $RESOURCE_GROUP_NAME --name $AKS_NAME --
 See also:
 * https://github.com/ahmetb/kubectl-aliases
 * https://github.com/shanoor/kubectl-aliases-powershell
+
+## List contexts
+
+```shell
+kubectl config get-contexts
+```
+
+## Use context
+
+```shell
+kubectl config use-context my-cluster-name
+```
+
+## Set default namespace
+
+```shell
+kubectl config set-context --current --namespace=cluedin 
+```
+
+If you are not in the `cluedin` context by default, you have to add `-n cluedin` or `--namespace cluedin` for each `kubectl` command.
