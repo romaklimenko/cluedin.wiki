@@ -13,8 +13,6 @@ The CluedIn configuration comes with a set of node pools, which are listed below
 - Node count: `1`
 - Node size: `Standard_DS2_v2`
 
-Labels and taints (standard and personal properties are redacted):
-
 ```yaml
 apiVersion: v1
 kind: Node
