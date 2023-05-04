@@ -6,12 +6,11 @@ When you install CluedIn from Azure Marketplace, the AKS cluster is properly con
 
 See also: https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/
 
-The CluedIn configuration comes with a set of node pools, which are listed below. The YAML snippets for each node type include only their unique features to make them more brief.
+The CluedIn configuration comes with a set of node pools listed below. The YAML snippets for each node type include only their unique features to make them more brief.
 
 ### `system`
 
-- Node count: `1`
-- Node size: `Standard_DS2_v2`
+Node count: `1`
 
 ```yaml
 apiVersion: v1
@@ -21,7 +20,7 @@ metadata:
     agentpool: system
     kubernetes.azure.com/mode: system
     kubernetes.cluedin.com/pooltype: system
-    node.kubernetes.io/instance-type: Standard_DS2_v2
+    node.kubernetes.io/instance-type: Standard_DS2_v2 # General purpose compute, 2 vCPUs, 7 GiB RAM.
 spec:
   taints:
     - key: CriticalAddonsOnly
@@ -35,7 +34,6 @@ The node pool runs [critical add-on pods](https://kubernetes.io/docs/tasks/admin
 ### `general`
 
 - Node count: `2`
-- Node size: `Standard_D8s_v4`
 
 ```yaml
 apiVersion: v1
@@ -46,7 +44,7 @@ metadata:
     kubernetes.azure.com/agentpool: general
     kubernetes.azure.com/mode: user
     kubernetes.cluedin.com/pooltype: general
-    node.kubernetes.io/instance-type: Standard_D8s_v4
+    node.kubernetes.io/instance-type: Standard_D8s_v4 # General purpose compute, 8 vCPUs, 32 GiB RAM.
 ```
 
 The node pool runs more or less lightweight microservices but not databases or processing pods.
@@ -54,7 +52,6 @@ The node pool runs more or less lightweight microservices but not databases or p
 ### `data`
 
 - Node count: `2`
-- Node size: `Standard_D8s_v4`
 
 ```yaml
 apiVersion: v1
@@ -65,7 +62,7 @@ metadata:
     kubernetes.azure.com/agentpool: data
     kubernetes.azure.com/mode: user
     kubernetes.cluedin.com/pooltype: data
-    node.kubernetes.io/instance-type: Standard_D8s_v4
+    node.kubernetes.io/instance-type: Standard_D8s_v4 # General purpose compute, 8 vCPUs, 32 GiB RAM.
 spec:
   taints:
     - key: kubernetes.cluedin.com/pool
@@ -78,7 +75,6 @@ The node pool runs databases and the message broker: SQL Server, Elasticsearch, 
 ### `dataneo`
 
 - Node count: `1`
-- Node size: `Standard_D8s_v4`
 
 ```yaml
 apiVersion: v1
@@ -89,7 +85,7 @@ metadata:
     kubernetes.azure.com/agentpool: dataneo
     kubernetes.azure.com/mode: user
     kubernetes.cluedin.com/pooltype: data-neo
-    node.kubernetes.io/instance-type: Standard_D8s_v4
+    node.kubernetes.io/instance-type: Standard_D8s_v4 # General purpose compute, 8 vCPUs, 32 GiB RAM.
 spec:
   taints:
     - key: kubernetes.cluedin.com/pool
@@ -102,7 +98,6 @@ The node pool is dedicated to running Neo4j.
 ### `processing`
 
 - Node count: `1`
-- Node size: `Standard_F8s_v2`
 
 ```yaml
 apiVersion: v1
@@ -113,7 +108,7 @@ metadata:
     kubernetes.azure.com/agentpool: processing
     kubernetes.azure.com/mode: user
     kubernetes.cluedin.com/pooltype: processing
-    node.kubernetes.io/instance-type: Standard_F8s_v2
+    node.kubernetes.io/instance-type: Standard_F8s_v2 # Compute optimized VMs, 8 vCPUs, 16 GiB RAM.
 spec:
   taints:
     - key: kubernetes.cluedin.com/pool
